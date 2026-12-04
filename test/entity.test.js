@@ -1,17 +1,12 @@
 'use strict'
 
-var Util = require('util')
-var Assert = require('assert')
-var Lab = require('@hapi/lab')
+var Assert = require('node:assert/strict')
+const { describe, it } = require('node:test')
 var Entity = require('@seneca/entity')
 var CreateInstance = require('./utils/createInstance')
 
-var lab = (exports.lab = Lab.script())
-var describe = lab.describe
-var it = make_it(lab)
-
 describe('Transporting Entities', function () {
-  it('uses correct tx$ properties on entity actions for "transported" entities', function (done) {
+  it('uses correct tx$ properties on entity actions for "transported" entities', function (t, done) {
     var seneca1 = CreateInstance()
 
     if (seneca1.version >= '2.0.0') {
@@ -69,7 +64,7 @@ describe('Transporting Entities', function () {
     })
   })
 
-  it('uses correct tx$ properties on entity actions for "non-transported" requests', function (done) {
+  it('uses correct tx$ properties on entity actions for "non-transported" requests', function (t, done) {
     CreateInstance()
       .add({ cmd: 'test' }, function (args, cb) {
         this.act({ cmd: 'test2' }, function (err, test2Result) {
@@ -100,20 +95,3 @@ describe('Transporting Entities', function () {
       })
   })
 })
-
-function make_it(lab) {
-  return function it(name, opts, func) {
-    if ('function' === typeof opts) {
-      func = opts
-      opts = {}
-    }
-
-    lab.it(
-      name,
-      opts,
-      Util.promisify(function (x, fin) {
-        func(fin)
-      }),
-    )
-  }
-}

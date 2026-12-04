@@ -1,16 +1,11 @@
 /* Copyright (c) 2026 Richard Rodger and other contributors, MIT License */
 'use strict'
 
-var Util = require('util')
-var Assert = require('assert')
-var Lab = require('@hapi/lab')
+var Assert = require('node:assert/strict')
+const { describe, it } = require('node:test')
 var TransportUtil = require('../lib/transport-utils')
 
 var CreateInstance = require('./utils/createInstance')
-
-var lab = (exports.lab = Lab.script())
-var describe = lab.describe
-var it = make_it(lab)
 
 var CORE_HELPERS = [
   'externalize_msg',
@@ -33,7 +28,7 @@ function makeUtil(seneca) {
 }
 
 describe('transport/utils export', function () {
-  it('keeps-core-helpers', function (fin) {
+  it('keeps-core-helpers', function (t, fin) {
     var seneca = CreateInstance()
 
     seneca.ready(function () {
@@ -79,7 +74,7 @@ describe('transport/utils export', function () {
     })
   })
 
-  it('adopt-core-utils', function (fin) {
+  it('adopt-core-utils', function (t, fin) {
     var tu = makeUtil({})
     var core = {
       internalize_msg: function () {
@@ -143,7 +138,7 @@ describe('fixed message properties', function () {
     return seneca
   }
 
-  it('reads-fixedmsg', function (fin) {
+  it('reads-fixedmsg', function (t, fin) {
     // Seneca 4.0.0: fixedmsg, with fixedargs as a deprecated alias that
     // must not be read.
     var fixedmsg = {}
@@ -165,7 +160,7 @@ describe('fixed message properties', function () {
     })
   })
 
-  it('falls-back-to-fixedargs', function (fin) {
+  it('falls-back-to-fixedargs', function (t, fin) {
     // A core without fixedmsg.
     var fixedargs = {}
     var seneca = fakeSeneca({ fixedargs: fixedargs })
@@ -181,7 +176,7 @@ describe('fixed message properties', function () {
     })
   })
 
-  it('transaction-id-on-seneca-4', function (fin) {
+  it('transaction-id-on-seneca-4', function (t, fin) {
     var seneca = CreateInstance()
     seneca.ready(function () {
       var delegate = seneca.root.delegate()
@@ -204,20 +199,3 @@ describe('fixed message properties', function () {
     })
   })
 })
-
-function make_it(lab) {
-  return function it(name, opts, func) {
-    if ('function' === typeof opts) {
-      func = opts
-      opts = {}
-    }
-
-    lab.it(
-      name,
-      opts,
-      Util.promisify(function (x, fin) {
-        func(fin)
-      }),
-    )
-  }
-}

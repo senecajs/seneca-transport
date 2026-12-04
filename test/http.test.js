@@ -1,11 +1,9 @@
 /* Copyright (c) 2019 Richard Rodger and other contributors, MIT License */
 'use strict'
 
-var Assert = require('assert')
-var Util = require('util')
+var Assert = require('node:assert/strict')
 
-var Code = require('@hapi/code')
-var Lab = require('@hapi/lab')
+const { describe, it, beforeEach, afterEach } = require('node:test')
 var Sinon = require('sinon')
 var PassThrough = require('stream').PassThrough
 var NodeHttp = require('http')
@@ -15,14 +13,6 @@ var Wreck = require('@hapi/wreck')
 
 var CreateInstance = require('./utils/createInstance')
 var CreateClient = require('./utils/createClient')
-
-var lab = (exports.lab = Lab.script())
-var describe = lab.describe
-var expect = Code.expect
-var beforeEach = lab.beforeEach
-var afterEach = lab.afterEach
-
-var it = make_it(lab)
 
 describe('http errors', function () {
   let request = null
@@ -35,7 +25,7 @@ describe('http errors', function () {
     request.restore()
   })
 
-  it("doesn't hang the process", function (fin) {
+  it("doesn't hang the process", function (t, fin) {
     // wreck is expecting a http.ClientRequest, but we are stubbing request
     // to return a PassThrough, for a simple stream that can emit an error.
     // wreck does however call abort which is not on Passthrough;
@@ -65,7 +55,7 @@ describe('http errors', function () {
 })
 
 describe('Specific http', function () {
-  it('web-basic', { timeout: 8888 }, function (done) {
+  it('web-basic', { timeout: 8888 }, function (t, done) {
     CreateInstance()
       .add('c:1', function (args, cb) {
         cb(null, { s: '1-' + args.d })
@@ -110,7 +100,7 @@ describe('Specific http', function () {
       })
   })
 
-  it('error-passing-http', function (fin) {
+  it('error-passing-http', function (t, fin) {
     CreateInstance()
       .add('a:1', function (args, done) {
         done(new Error('bad-wire'))
@@ -129,7 +119,7 @@ describe('Specific http', function () {
       })
   })
 
-  it('error-response-from-other-server', function (fin) {
+  it('error-response-from-other-server', function (t, fin) {
     // A proxy, or a server that is not a Seneca listener, answers with a
     // non-2xx status and no seneca headers: the call fails straight away
     // with the HTTP error instead of waiting for the action timeout.
@@ -153,7 +143,7 @@ describe('Specific http', function () {
     })
   })
 
-  it('not-found', function (fin) {
+  it('not-found', function (t, fin) {
     CreateInstance()
       .add('c:1', function (args, cb) {
         cb(null, { s: '1-' + args.d })
@@ -180,7 +170,7 @@ describe('Specific http', function () {
       })
   })
 
-  it('http-query', function (fin) {
+  it('http-query', function (t, fin) {
     CreateInstance({ errhandler: fin })
       .add('a:1', function (args, done) {
         done(null, this.util.clean(args))
@@ -203,8 +193,9 @@ describe('Specific http', function () {
           if (err) {
             return fin(err)
           }
-          Assert.equal(1, body.a)
-          Assert.equal(2, body.b)
+          // Query string values arrive as strings.
+          Assert.equal('1', body.a)
+          Assert.equal('2', body.b)
 
           get = Wreck.get(
             'http://127.0.0.1:20302/act?args$=a:1, b:2, c:{d:3}',
@@ -233,7 +224,7 @@ describe('Specific http', function () {
       })
   })
 
-  it('web-add-headers', function (fin) {
+  it('web-add-headers', function (t, fin) {
     CreateInstance({ errhandler: fin })
       .add('c:1', function (args, done) {
         done(null, { s: '1-' + args.d })
@@ -267,7 +258,7 @@ describe('Specific http', function () {
       })
   })
 
-  it('can listen on ephemeral port', function (done) {
+  it('can listen on ephemeral port', function (t, done) {
     var seneca = CreateInstance()
     var settings = {
       web: {
@@ -284,15 +275,15 @@ describe('Specific http', function () {
     })
 
     var http = Http.listen(settings, transportUtil)
-    expect(typeof http).to.equal('function')
+    Assert.equal(typeof http, 'function')
 
     http.call(seneca, { type: 'web' }, function (err) {
-      expect(err).to.not.exist()
+      Assert.ifError(err)
       done()
     })
   })
 
-  it('defaults to 127.0.0.1 for connections', function (done) {
+  it('defaults to 127.0.0.1 for connections', function (t, done) {
     var seneca = CreateInstance()
 
     var settings = {
@@ -310,17 +301,17 @@ describe('Specific http', function () {
     })
 
     var server = Http.listen(settings, transportUtil)
-    expect(typeof server).to.equal('function')
+    Assert.equal(typeof server, 'function')
 
     server.call(seneca, { type: 'web' }, function (err, address) {
-      expect(err).to.not.exist()
+      Assert.ifError(err)
 
-      expect(address.type).to.equal('web')
+      Assert.equal(address.type, 'web')
       settings.web.port = address.port
       var client = Http.client(settings, transportUtil)
-      expect(typeof client).to.equal('function')
+      Assert.equal(typeof client, 'function')
       client.call(seneca, { type: 'web' }, function (err) {
-        expect(err).to.not.exist()
+        Assert.ifError(err)
         done()
       })
     })
@@ -328,7 +319,7 @@ describe('Specific http', function () {
 })
 
 describe('Specific https', function () {
-  it('Creates a seneca server running on port 8000 https and expects hex to be equal to #FF0000', function (done) {
+  it('Creates a seneca server running on port 8000 https and expects hex to be equal to #FF0000', function (t, done) {
     process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'
     function color() {
       this.add('color:red', function (args, done) {
@@ -362,7 +353,7 @@ describe('Specific https', function () {
             if (error) {
               console.log(error)
             }
-            expect(res.hex).to.be.equal('#FF0000')
+            Assert.equal(res.hex, '#FF0000')
             done()
           })
       })
@@ -383,26 +374,9 @@ describe('Specific https', function () {
       .catch((err)=>{handle_get(err)})
     
     function handle_get(err, res, body) {
-      expect(err).to.not.exist()
-      expect(body.toString()).to.be.equal('{"hex":"#FF0000"}')
+      Assert.ifError(err)
+      Assert.equal(body.toString(), '{"hex":"#FF0000"}')
     }
   })
   */
 })
-
-function make_it(lab) {
-  return function it(name, opts, func) {
-    if ('function' === typeof opts) {
-      func = opts
-      opts = {}
-    }
-
-    lab.it(
-      name,
-      opts,
-      Util.promisify(function (x, fin) {
-        func(fin)
-      }),
-    )
-  }
-}
