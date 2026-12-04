@@ -10,4 +10,4 @@ docs/coverage.html
 
 
 package-lock.json
-
+coverage/lcov.info

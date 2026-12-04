@@ -1,10 +1,8 @@
 'use strict'
 
-var Util = require('util')
-var Assert = require('assert')
+var Assert = require('node:assert/strict')
 var Fs = require('fs')
-var Code = require('@hapi/code')
-var Lab = require('@hapi/lab')
+const { describe, it } = require('node:test')
 var Tcp = require('../lib/tcp')
 var TransportUtil = require('../lib/transport-utils')
 var ChildProcess = require('child_process')
@@ -15,13 +13,8 @@ var Os = require('os')
 var CreateInstance = require('./utils/createInstance')
 var CreateClient = require('./utils/createClient')
 
-var lab = (exports.lab = Lab.script())
-var describe = lab.describe
-var it = make_it(lab)
-var expect = Code.expect
-
 describe('Specific tcp', function () {
-  it('client and listen work as expected', function (fin) {
+  it('client and listen work as expected', function (t, fin) {
     var instance = CreateInstance()
 
     instance.add('c:1', function (args, done) {
@@ -48,7 +41,7 @@ describe('Specific tcp', function () {
     })
   })
 
-  it('error-passing-tcp', function (fin) {
+  it('error-passing-tcp', function (t, fin) {
     CreateInstance()
       .add('a:1', function (args, done) {
         done(new Error('bad-wire'))
@@ -65,7 +58,7 @@ describe('Specific tcp', function () {
       })
   })
 
-  it('can listen on ephemeral port', function (done) {
+  it('can listen on ephemeral port', function (t, done) {
     var seneca = CreateInstance()
 
     var settings = { tcp: { port: 0, host: '127.0.0.1' } }
@@ -78,10 +71,10 @@ describe('Specific tcp', function () {
 
     var tcp = Tcp.listen(settings, transportUtil)
 
-    expect(typeof tcp).to.equal('function')
+    Assert.equal(typeof tcp, 'function')
 
     tcp.call(seneca, { type: 'tcp' }, function (err) {
-      expect(err).to.not.exist()
+      Assert.ifError(err)
       done()
     })
   })
@@ -89,7 +82,7 @@ describe('Specific tcp', function () {
   it(
     'can listen on unix path',
     { skip: /win/.test(process.platform) },
-    function (done) {
+    function (t, done) {
       var sock = '/tmp/seneca.sock'
 
       if (Fs.existsSync(sock)) {
@@ -106,10 +99,10 @@ describe('Specific tcp', function () {
       })
 
       var tcp = Tcp.listen(settings, transportUtil)
-      expect(typeof tcp).to.equal('function')
+      Assert.equal(typeof tcp, 'function')
 
       tcp.call(seneca, { type: 'tcp' }, function (err) {
-        expect(err).to.not.exist()
+        Assert.ifError(err)
         done()
       })
     },
@@ -118,7 +111,7 @@ describe('Specific tcp', function () {
   it(
     'listens on a shared transport.path as a unix socket',
     { skip: /win/.test(process.platform) },
-    function (fin) {
+    function (t, fin) {
       var sock = Path.join(
         Os.tmpdir(),
         'seneca-shared-' + process.pid + '.sock',
@@ -146,7 +139,7 @@ describe('Specific tcp', function () {
   it(
     'listens on the tcp.path plugin option as a unix socket',
     { skip: /win/.test(process.platform) },
-    function (fin) {
+    function (t, fin) {
       var sock = Path.join(
         Os.tmpdir(),
         'seneca-plugin-' + process.pid + '.sock',
@@ -171,7 +164,7 @@ describe('Specific tcp', function () {
     },
   )
 
-  it('will retry listening a specified number of times', function (done) {
+  it('will retry listening a specified number of times', function (t, done) {
     var seneca1 = CreateInstance()
     var seneca2 = CreateInstance()
 
@@ -184,10 +177,10 @@ describe('Specific tcp', function () {
     })
 
     var tcp1 = Tcp.listen(settings1, transportUtil1)
-    expect(typeof tcp1).to.equal('function')
+    Assert.equal(typeof tcp1, 'function')
 
     tcp1.call(seneca1, { type: 'tcp' }, function (err, address) {
-      expect(err).to.not.exist()
+      Assert.ifError(err)
 
       var settings2 = {
         tcp: {
@@ -203,20 +196,20 @@ describe('Specific tcp', function () {
         options: settings2,
       })
       var tcp2 = Tcp.listen(settings2, transportUtil2)
-      expect(typeof tcp2).to.equal('function')
+      Assert.equal(typeof tcp2, 'function')
 
       setTimeout(function () {
         seneca1.close()
       }, 20)
 
       tcp2.call(seneca2, { type: 'tcp' }, function (err, address) {
-        expect(err).to.not.exist()
+        Assert.ifError(err)
         done()
       })
     })
   })
 
-  it('defaults to 127.0.0.1 for connections', function (done) {
+  it('defaults to 127.0.0.1 for connections', function (t, done) {
     var seneca = CreateInstance()
 
     var settings = {
@@ -232,16 +225,16 @@ describe('Specific tcp', function () {
     })
 
     var server = Tcp.listen(settings, transportUtil)
-    expect(typeof server).to.equal('function')
+    Assert.equal(typeof server, 'function')
 
     server.call(seneca, { type: 'tcp' }, function (err, address) {
-      expect(err).to.not.exist()
-      expect(address.type).to.equal('tcp')
+      Assert.ifError(err)
+      Assert.equal(address.type, 'tcp')
       settings.tcp.port = address.port
       var client = Tcp.client(settings, transportUtil)
-      expect(typeof client).to.equal('function')
+      Assert.equal(typeof client, 'function')
       client.call(seneca, { type: 'tcp' }, function (err) {
-        expect(err).to.not.exist()
+        Assert.ifError(err)
         done()
       })
     })
@@ -271,7 +264,7 @@ describe('Specific tcp', function () {
       client.send({ port: address.port })
 
       var finish = function() {
-        expect(actedCount).to.equal(1)
+        Assert.equal(actedCount, 1)
         server.kill('SIGKILL')
         client.kill('SIGKILL')
         done()
@@ -283,20 +276,3 @@ describe('Specific tcp', function () {
   })
 */
 })
-
-function make_it(lab) {
-  return function it(name, opts, func) {
-    if ('function' === typeof opts) {
-      func = opts
-      opts = {}
-    }
-
-    lab.it(
-      name,
-      opts,
-      Util.promisify(function (x, fin) {
-        func(fin)
-      }),
-    )
-  }
-}

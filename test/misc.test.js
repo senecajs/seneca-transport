@@ -2,14 +2,9 @@
 
 process.setMaxListeners(999)
 
-var Util = require('util')
-var Assert = require('assert')
-var Lab = require('@hapi/lab')
+var Assert = require('node:assert/strict')
+const { describe, it } = require('node:test')
 var CreateInstance = require('./utils/createInstance')
-
-var lab = (exports.lab = Lab.script())
-var describe = lab.describe
-var it = make_it(lab)
 
 describe('Miscellaneous', function () {
   // NOTE: SENECA_LOG=all will break this test as it counts log entries
@@ -275,7 +270,7 @@ describe('Miscellaneous', function () {
   })
   */
 
-  it('testmem-topic-star', function (fin) {
+  it('testmem-topic-star', function (t, fin) {
     CreateInstance()
       .use('./stubs/memtest-transport.js')
       .add('foo:1', function (args, done, meta) {
@@ -305,7 +300,7 @@ describe('Miscellaneous', function () {
       })
   })
 
-  it('catchall-ordering', function (fin) {
+  it('catchall-ordering', function (t, fin) {
     CreateInstance()
       .use('./stubs/memtest-transport.js')
       .add('foo:1', function (args, done) {
@@ -360,20 +355,3 @@ describe('Miscellaneous', function () {
       })
   })
 })
-
-function make_it(lab) {
-  return function it(name, opts, func) {
-    if ('function' === typeof opts) {
-      func = opts
-      opts = {}
-    }
-
-    lab.it(
-      name,
-      opts,
-      Util.promisify(function (x, fin) {
-        func(fin)
-      }),
-    )
-  }
-}

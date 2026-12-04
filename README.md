@@ -185,13 +185,22 @@ new features please get in touch.
 
 ### Running tests
 
-The tests use [@hapi/lab](https://github.com/hapijs/lab) and need
-Node.js 24 or later:
+The tests use the Node.js test runner (`node:test`) with
+`node:assert/strict`, and need Node.js 24 or later (`.nvmrc` selects
+24):
 
 ```sh
 npm install
 npm test
 ```
+
+`npm test` runs `test/*.test.js` one file at a time and fails if line
+coverage of `transport.js` and `lib/` drops below 70%. Some tests leave
+listeners open, so the runner is started with `--test-force-exit`, which
+ends the process when the tests are done, as lab did. Run the tests
+whose names match a pattern with
+`TEST_PATTERN='http-query' npm run test-some`.
+`npm run coverage` also writes `coverage/lcov.info`.
 
 The tests assert Seneca 4 behaviour (for example unwrapped remote
 errors). To run them against another Seneca 4 build, install it

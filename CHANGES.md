@@ -59,6 +59,16 @@ its changes are part of this release.
   `docs/`), and updated for this release.
 * Tested: the test suite against the Seneca 4.0.0 release code on Node.js
   26 on Linux.
+* Tests run on the Node.js test runner (`node:test`) with
+  `node:assert/strict`, in place of @hapi/lab and @hapi/code, which are
+  removed from the development dependencies. The 31 tests are the same.
+  `npm test` keeps the 70% coverage threshold, now as
+  `--test-coverage-lines=70` over `transport.js` and `lib/`. Two
+  assertions changed with strict equality: the `http-query` test
+  expects query string values as the strings `'1'` and `'2'`, and the
+  `remote-fail-unwrapped` tests accept `err.orig` as `null` or
+  `undefined`, as the loose check did. The repository has an `.nvmrc`
+  that selects Node.js 24.
 
 ## 2.1.0 2016-08-25
 

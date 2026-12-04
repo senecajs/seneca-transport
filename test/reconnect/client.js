@@ -1,10 +1,9 @@
 'use strict'
 
-var Code = require('code')
+var Assert = require('node:assert/strict')
 var Seneca = require('seneca')
 var Transport = require('../../')
 
-var expect = Code.expect
 var client = Seneca({ log: 'silent', default_plugins: { transport: false } })
 client.use(Transport)
 
@@ -16,8 +15,8 @@ process.on('message', function (address) {
   client.ready(function () {
     client.client({type: 'tcp', port: address.port})
     client.act({ foo: 'bar' }, function (err, message) {
-      expect(err).to.not.exist()
-      expect(message.result).to.equal('bar')
+      Assert.ifError(err)
+      Assert.equal(message.result, 'bar')
       process.send({ acted: true })
     })
   })
