@@ -73,6 +73,9 @@ its changes are part of this release.
   listeners and clients, in an `after` hook, so the test runner no longer
   needs `--test-force-exit`. That flag ends a test file once the tests
   known so far are done, so a test added later could go unreported.
+* The `http errors` test replaces `http.request` with `mock.method` from
+  `node:test`, in place of sinon, which is removed from the development
+  dependencies. The `createClient` test helper uses `node:assert/strict`.
 
 ## 2.1.0 2016-08-25
 

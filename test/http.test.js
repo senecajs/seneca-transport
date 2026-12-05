@@ -3,8 +3,7 @@
 
 var Assert = require('node:assert/strict')
 
-const { describe, it, after, beforeEach, afterEach } = require('node:test')
-var Sinon = require('sinon')
+const { describe, it, after, beforeEach, afterEach, mock } = require('node:test')
 var PassThrough = require('stream').PassThrough
 var NodeHttp = require('http')
 var Http = require('../lib/http')
@@ -23,11 +22,12 @@ describe('http errors', function () {
   let request = null
 
   beforeEach(function () {
-    request = Sinon.stub(NodeHttp, 'request')
+    // Replace http.request; each test sets what it returns.
+    request = mock.method(NodeHttp, 'request', () => undefined)
   })
 
   afterEach(function () {
-    request.restore()
+    request.mock.restore()
   })
 
   it("doesn't hang the process", function (t, fin) {
@@ -37,7 +37,7 @@ describe('http errors', function () {
     // so we need to set up a dummy function so nothing blows up.
     var req = new PassThrough()
     req.abort = () => {}
-    request.returns(req)
+    request.mock.mockImplementation(() => req)
 
     CreateInstance()
       .add('a:1', function (args, done) {

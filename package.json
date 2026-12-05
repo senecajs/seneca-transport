@@ -61,8 +61,7 @@
     "@seneca/entity": "^29.0.0",
     "async": "^3.2.6",
     "prettier": "^3.3.3",
-    "seneca": "^4.0.0",
-    "sinon": "^19.0.2"
+    "seneca": "^4.0.0"
   },
   "peerDependencies": {
     "seneca": "^4.0.0",
