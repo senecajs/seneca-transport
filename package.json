@@ -16,9 +16,9 @@
     "plugin"
   ],
   "scripts": {
-    "test": "node --test --test-concurrency=1 --test-timeout=11111 --test-force-exit --experimental-test-coverage --test-coverage-include=transport.js --test-coverage-include=\"lib/*.js\" --test-coverage-lines=70 \"test/*.test.js\"",
-    "test-some": "node --test --test-concurrency=1 --test-timeout=11111 --test-force-exit --test-name-pattern=\"$TEST_PATTERN\" \"test/*.test.js\"",
-    "coverage": "node --test --test-concurrency=1 --test-timeout=11111 --test-force-exit --experimental-test-coverage --test-coverage-include=transport.js --test-coverage-include=\"lib/*.js\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"test/*.test.js\"",
+    "test": "node --test --test-concurrency=1 --test-timeout=11111 --experimental-test-coverage --test-coverage-include=transport.js --test-coverage-include=\"lib/*.js\" --test-coverage-lines=70 \"test/*.test.js\"",
+    "test-some": "node --test --test-concurrency=1 --test-timeout=11111 --test-name-pattern=\"$TEST_PATTERN\" \"test/*.test.js\"",
+    "coverage": "node --test --test-concurrency=1 --test-timeout=11111 --experimental-test-coverage --test-coverage-include=transport.js --test-coverage-include=\"lib/*.js\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"test/*.test.js\"",
     "prettier": "prettier --write --no-semi --single-quote *.js lib/*.js test/*.js",
     "reset": "npm run clean && npm i && npm test",
     "clean": "rm -rf node_modules package-lock.json yarn.lock",

@@ -3,7 +3,7 @@
 
 var Assert = require('node:assert/strict')
 
-const { describe, it, beforeEach, afterEach } = require('node:test')
+const { describe, it, after, beforeEach, afterEach } = require('node:test')
 var Sinon = require('sinon')
 var PassThrough = require('stream').PassThrough
 var NodeHttp = require('http')
@@ -13,6 +13,11 @@ var Wreck = require('@hapi/wreck')
 
 var CreateInstance = require('./utils/createInstance')
 var CreateClient = require('./utils/createClient')
+
+// Close the instances the tests leave open, so the process exits by itself.
+after(function () {
+  return CreateInstance.closeAll()
+})
 
 describe('http errors', function () {
   let request = null

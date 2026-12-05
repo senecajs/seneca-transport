@@ -1,9 +1,14 @@
 'use strict'
 
 var Assert = require('node:assert/strict')
-const { describe, it } = require('node:test')
+const { describe, it, after } = require('node:test')
 var Entity = require('@seneca/entity')
 var CreateInstance = require('./utils/createInstance')
+
+// Close the instances the tests leave open, so the process exits by itself.
+after(function () {
+  return CreateInstance.closeAll()
+})
 
 describe('Transporting Entities', function () {
   it('uses correct tx$ properties on entity actions for "transported" entities', function (t, done) {
