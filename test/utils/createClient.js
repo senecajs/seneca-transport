@@ -1,6 +1,6 @@
 'use strict'
 
-var Assert = require('assert')
+var Assert = require('node:assert/strict')
 var CreateInstance = require('./createInstance')
 
 function createClient (type, port, done, tag) {
