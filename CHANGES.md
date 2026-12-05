@@ -69,6 +69,10 @@ its changes are part of this release.
   `remote-fail-unwrapped` tests accept `err.orig` as `null` or
   `undefined`, as the loose check did. The repository has an `.nvmrc`
   that selects Node.js 24.
+* The test files close the Seneca instances they make, with their
+  listeners and clients, in an `after` hook, so the test runner no longer
+  needs `--test-force-exit`. That flag ends a test file once the tests
+  known so far are done, so a test added later could go unreported.
 
 ## 2.1.0 2016-08-25
 

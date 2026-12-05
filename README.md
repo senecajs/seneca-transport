@@ -195,10 +195,10 @@ npm test
 ```
 
 `npm test` runs `test/*.test.js` one file at a time and fails if line
-coverage of `transport.js` and `lib/` drops below 70%. Some tests leave
-listeners open, so the runner is started with `--test-force-exit`, which
-ends the process when the tests are done, as lab did. Run the tests
-whose names match a pattern with
+coverage of `transport.js` and `lib/` drops below 70%. Each test file
+closes the instances it made in an `after` hook, so the process exits
+by itself when the tests are done. Run the tests whose names match a
+pattern with
 `TEST_PATTERN='http-query' npm run test-some`.
 `npm run coverage` also writes `coverage/lcov.info`.
 

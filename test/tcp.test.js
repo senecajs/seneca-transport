@@ -2,7 +2,7 @@
 
 var Assert = require('node:assert/strict')
 var Fs = require('fs')
-const { describe, it } = require('node:test')
+const { describe, it, after } = require('node:test')
 var Tcp = require('../lib/tcp')
 var TransportUtil = require('../lib/transport-utils')
 var ChildProcess = require('child_process')
@@ -12,6 +12,11 @@ var Os = require('os')
 
 var CreateInstance = require('./utils/createInstance')
 var CreateClient = require('./utils/createClient')
+
+// Close the instances the tests leave open, so the process exits by itself.
+after(function () {
+  return CreateInstance.closeAll()
+})
 
 describe('Specific tcp', function () {
   it('client and listen work as expected', function (t, fin) {
