@@ -3,7 +3,14 @@
 
 var Assert = require('node:assert/strict')
 
-const { describe, it, after, beforeEach, afterEach, mock } = require('node:test')
+const {
+  describe,
+  it,
+  after,
+  beforeEach,
+  afterEach,
+  mock,
+} = require('node:test')
 var PassThrough = require('stream').PassThrough
 var NodeHttp = require('http')
 var Http = require('../lib/http')

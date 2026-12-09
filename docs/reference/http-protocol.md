@@ -3,7 +3,7 @@
 What a `web` (`http`, `direct`) listener accepts and answers, and what
 a `web` client sends. The envelope fields are explained in
 [How a message travels](../explanation/message-lifecycle.md) and in the
-core [Message transport protocol](https://github.com/senecajs/seneca/blob/master/docs/reference/message-transport-protocol.md).
+core [Message transport protocol](https://github.com/senecajs/seneca/blob/main/docs/reference/message-transport-protocol.md).
 The `curl` outputs on this page were captured against
 [protocol-service.js](../examples/protocol-service.js), the `color`
 plugin of the examples plus two actions (`slow` and `detail`),

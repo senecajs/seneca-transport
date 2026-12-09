@@ -3,7 +3,7 @@
 Goal: move a system that uses `listen` and `client` from Seneca 3 to
 Seneca 4 with version 9.0 of this plugin. The general migration of an
 application is covered by the Seneca guide
-[Migrate from Seneca 3](https://github.com/senecajs/seneca/blob/master/docs/how-to/migrate-from-seneca-3.md);
+[Migrate from Seneca 3](https://github.com/senecajs/seneca/blob/main/docs/how-to/migrate-from-seneca-3.md);
 this page covers the transport.
 
 ## 1. Install and load the plugin

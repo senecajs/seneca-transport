@@ -95,7 +95,7 @@ plugin:
 | `makehandle` | client | Core feature for transport plugins. |
 
 Keys are described in the core
-[Transport reference](https://github.com/senecajs/seneca/blob/master/docs/reference/transport.md).
+[Transport reference](https://github.com/senecajs/seneca/blob/main/docs/reference/transport.md).
 
 ### The TCP `path`
 

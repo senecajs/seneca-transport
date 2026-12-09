@@ -6,9 +6,9 @@ are new to the plugin; use the how-to guides for specific tasks; look
 things up in the reference; read the explanations to understand the
 design. The core side of transports (`seneca.listen`, `seneca.client`,
 pins, routing) is documented in Seneca itself, in particular
-[Use network transports](https://github.com/senecajs/seneca/blob/master/docs/how-to/use-network-transports.md),
-the [Transport reference](https://github.com/senecajs/seneca/blob/master/docs/reference/transport.md)
-and the [Message transport protocol](https://github.com/senecajs/seneca/blob/master/docs/reference/message-transport-protocol.md).
+[Use network transports](https://github.com/senecajs/seneca/blob/main/docs/how-to/use-network-transports.md),
+the [Transport reference](https://github.com/senecajs/seneca/blob/main/docs/reference/transport.md)
+and the [Message transport protocol](https://github.com/senecajs/seneca/blob/main/docs/reference/message-transport-protocol.md).
 
 ## Tutorials
 

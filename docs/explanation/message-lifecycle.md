@@ -7,7 +7,7 @@ and the loop checks. The wire formats are specified in
 [HTTP protocol](../reference/http-protocol.md) and
 [TCP protocol](../reference/tcp-protocol.md); the Seneca side of
 `listen` and `client` is described in the core
-[Transport reference](https://github.com/senecajs/seneca/blob/master/docs/reference/transport.md).
+[Transport reference](https://github.com/senecajs/seneca/blob/main/docs/reference/transport.md).
 
 ## The pieces
 

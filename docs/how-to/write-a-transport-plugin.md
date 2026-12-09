@@ -157,4 +157,4 @@ has no `listen_topics`, `handle_request`, `make_client`,
 
 The core side of transports (how `client()` adds actions, `local$`,
 `override`, fatal errors) is in the Seneca
-[Transport reference](https://github.com/senecajs/seneca/blob/master/docs/reference/transport.md#for-transport-plugin-authors).
+[Transport reference](https://github.com/senecajs/seneca/blob/main/docs/reference/transport.md#for-transport-plugin-authors).
