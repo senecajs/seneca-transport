@@ -64,5 +64,5 @@ not produce an error object:
 | `Response Error: <status> <reason>` | HTTP client (Wreck), no `code`; `err.output.statusCode` is the status | A non-2xx response without the `seneca-kind: res` header: from a proxy, a server that is not a Seneca listener, or a wrong `path` (`Response Error: 404 Not Found`). The call fails at once. |
 | `Client request error: <reason>` | HTTP client, no `code`; `err.code` may be a Node.js code such as `ECONNREFUSED` or `DEPTH_ZERO_SELF_SIGNED_CERT` | The request could not be made (connection refused, TLS failure). |
 
-See the core [Error codes reference](https://github.com/senecajs/seneca/blob/master/docs/reference/error-codes.md)
+See the core [Error codes reference](https://github.com/senecajs/seneca/blob/main/docs/reference/error-codes.md)
 for the core codes.

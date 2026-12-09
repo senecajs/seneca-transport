@@ -7,7 +7,7 @@ without changing the plugin. The finished programs are in
 
 You should know the basics of Seneca: `add`, `act`, plugins and
 `ready`. The Seneca tutorial
-[Getting started](https://github.com/senecajs/seneca/blob/master/docs/tutorials/getting-started.md)
+[Getting started](https://github.com/senecajs/seneca/blob/main/docs/tutorials/getting-started.md)
 covers them.
 
 ## 1. Install
@@ -262,5 +262,5 @@ at once.
 * [How a message travels](../explanation/message-lifecycle.md): the
   envelope, the identifiers and the checks on the way.
 * The Seneca how-to guide
-  [Use network transports](https://github.com/senecajs/seneca/blob/master/docs/how-to/use-network-transports.md)
+  [Use network transports](https://github.com/senecajs/seneca/blob/main/docs/how-to/use-network-transports.md)
   covers pins, several services, local overrides and `local$`.

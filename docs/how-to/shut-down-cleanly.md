@@ -105,5 +105,5 @@ next reconnect attempt is due. The delay between attempts grows from
 [tcp-client.js](../examples/tcp-client.js) failed with `action_timeout`
 after 22 seconds and the process exited 11 seconds later.
 
-The Seneca guide [Shut down gracefully](https://github.com/senecajs/seneca/blob/master/docs/how-to/shut-down-gracefully.md)
+The Seneca guide [Shut down gracefully](https://github.com/senecajs/seneca/blob/main/docs/how-to/shut-down-gracefully.md)
 covers the core side: `close_delay`, `destroy`, fatal errors.

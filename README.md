@@ -137,8 +137,8 @@ remote action behave like a local one. See
 If you're using this module and need help, you can:
 
 - Post a [github issue][]
-- Read the [Seneca documentation](https://github.com/senecajs/seneca/blob/master/docs/README.md),
-  in particular [Use network transports](https://github.com/senecajs/seneca/blob/master/docs/how-to/use-network-transports.md)
+- Read the [Seneca documentation](https://github.com/senecajs/seneca/blob/main/docs/README.md),
+  in particular [Use network transports](https://github.com/senecajs/seneca/blob/main/docs/how-to/use-network-transports.md)
 - Contact [Voxgig](https://www.voxgig.com), the sponsor of the Seneca project
 
 ## API

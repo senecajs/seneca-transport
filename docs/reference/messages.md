@@ -4,7 +4,7 @@ Every action pattern the plugin adds, with its parameters, reply and
 errors. The patterns are added when the plugin is loaded
 (`seneca.list('role:transport')` shows them). `seneca.listen()` and
 `seneca.client()`, the API that calls them, is described in the core
-[Transport reference](https://github.com/senecajs/seneca/blob/master/docs/reference/transport.md).
+[Transport reference](https://github.com/senecajs/seneca/blob/main/docs/reference/transport.md).
 
 | Pattern | Called by | Reply |
 | ------- | --------- | ----- |

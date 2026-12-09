@@ -1,22 +1,20 @@
 # Create a release
 
-For maintainers. Releases are published from a maintainer's machine
-with the scripts in `package.json`.
+For maintainers. Releases are published from the head of `main` on a
+maintainer's machine with the scripts in `package.json`.
 
 Version 9.0.0 is the first version published under the scoped name
 `@seneca/transport`. The first publish of a new scoped name is a manual
-bootstrap publish by a maintainer whose npm account uses two-factor
-authentication (`npm publish --access public`). After that, releases
-are planned to move to a GitHub Actions workflow with npm trusted
-publishing; this page will be updated when that workflow exists.
+publish by a maintainer whose npm account uses two-factor
+authentication, through the same script.
 
 1. Review GitHub issues and pull requests; merge what belongs in the
-   release. Make sure the `build` workflow is green on `master`.
+   release. Make sure the `build` workflow is green on `main`.
 2. Add an entry to `CHANGES.md`: `## X.Y.Z YYYY-MM-DD` followed by the
    release notes.
 3. Set `"version": "X.Y.Z"` in `package.json` by hand (do not use
    `npm version`, which would also commit and tag).
-4. From a clean checkout of `master` run:
+4. From a clean, up-to-date checkout of `main` run:
 
    ```sh
    npm run repo-publish
@@ -24,8 +22,9 @@ publishing; this page will be updated when that workflow exists.
 
    This runs `reset` (removes `node_modules` and lock files, installs,
    tests), then `repo-publish-quick`: `prettier`, the tests,
-   `repo-tag` (commits everything as `vX.Y.Z`, pushes, tags `vX.Y.Z`
-   and pushes the tag) and `npm publish --access public`. Use
+   `repo-tag` (commits everything as `vX.Y.Z`, an empty commit when
+   nothing changed, pushes, tags `vX.Y.Z` and pushes the tag) and
+   `npm publish --access public`. Use
    `npm run repo-publish-quick` to skip the reinstall.
 5. Go to the [GitHub releases page](https://github.com/senecajs/seneca-transport/releases),
    draft a new release for the tag, paste the `CHANGES.md` entry and
