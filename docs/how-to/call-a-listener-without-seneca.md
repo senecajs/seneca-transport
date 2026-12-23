@@ -27,7 +27,8 @@ $ curl -s 'http://127.0.0.1:8270/act?role=color&cmd=hex&name=plum'
 {"name":"plum","hex":"#8E4585"}
 ```
 
-Query values are strings. For typed values or nested objects use the
+Query values are strings, so `id=7` matches a pattern with `id:"7"` and
+not one with `id:7`. For typed values or nested objects use the
 `msg$` parameter, parsed as [Jsonic](https://github.com/jsonicjs/jsonic):
 
 ```
