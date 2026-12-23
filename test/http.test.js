@@ -187,6 +187,10 @@ describe('Specific http', function () {
       .add('a:1', function (args, done) {
         done(null, this.util.clean(args))
       })
+      // A query string value is a string, and matches as one.
+      .add('a:"1"', function (args, done) {
+        done(null, Object.assign({ s: 1 }, this.util.clean(args)))
+      })
       .listen({ type: 'web', port: 20302 })
       .ready(function () {
         var get = Wreck.get('http://127.0.0.1:20302/act?a=1&b=2', {
@@ -208,6 +212,7 @@ describe('Specific http', function () {
           // Query string values arrive as strings.
           Assert.equal('1', body.a)
           Assert.equal('2', body.b)
+          Assert.equal(1, body.s)
 
           get = Wreck.get(
             'http://127.0.0.1:20302/act?args$=a:1, b:2, c:{d:3}',
@@ -229,6 +234,7 @@ describe('Specific http', function () {
             Assert.equal(1, body.a)
             Assert.equal(2, body.b)
             Assert.equal(3, body.c.d)
+            Assert.equal(undefined, body.s)
 
             fin()
           }

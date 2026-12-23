@@ -61,7 +61,11 @@ $ curl -s 'http://127.0.0.1:8280/act?role=color&cmd=slow&ms=100'
 {"slept":"100"}
 ```
 
-The last line shows that query values arrive as strings. A request that
+The last line shows that query values arrive as strings. A pattern value
+matches a value of the same type only, so a query parameter `id=7` runs
+an action for `id:"7"`, and not one for `id:7`. Send a number or a
+boolean that is part of a pattern in the JSON body, or in `msg$`, as in
+`msg$=role:color,id:7`. A request that
 sends `seneca-id`, `seneca-origin` and `seneca-track` headers is treated
 as a Seneca request and gets them echoed:
 

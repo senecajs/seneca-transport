@@ -76,6 +76,14 @@ its changes are part of this release.
 * The `http errors` test replaces `http.request` with `mock.method` from
   `node:test`, in place of sinon, which is removed from the development
   dependencies. The `createClient` test helper uses `node:assert/strict`.
+* A pattern value matches a message value of the same type only on
+  Seneca 4, and the values of a query string are strings. With an action
+  for `cmd:get,id:7`, the request `/act?cmd=get&id=7` ran it on Seneca 3
+  and now fails with `act_not_found`. Add the action for `id:"7"`, or send
+  the number in the JSON body or in `msg$`, as in `msg$=cmd:get,id:7`.
+  Query values such as `role=color` are not affected. The transport does
+  not guess the type of a query value, so that a value such as `02134`
+  is never altered.
 
 ## 2.1.0 2016-08-25
 
